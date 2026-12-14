@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a1b47">
+<title>Der Barney-Tempel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#3a1b47; --bg2:#4b2560; --gold:#f5c23e; --gold-d:#b8871a; --ink:#fff4dc; --soft:#e2c9f0;
+  --panel:#51296a; --fur:#8e5a2e; --fur-d:#5e3a1a; --nose:#2a1410; --flame:#ffb030;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){ --bg:#3a1b47; }
+}
+:root[data-theme="light"]{ --bg:#3a1b47; }
+:root[data-theme="dark"]{ --bg:#2a1234; --panel:#3f1f52; }
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.05rem;line-height:1.55;
+  background-image:radial-gradient(circle at 50% 0,var(--bg2),transparent 70%);
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 60px}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;color:var(--gold);line-height:1.15;text-align:center}
+h1{font-size:clamp(1.9rem,8vw,3rem);margin:28px 0 4px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+h2{font-size:clamp(1.3rem,5.5vw,1.8rem);margin:0 0 14px}
+.tag{text-align:center;color:var(--soft);margin:0 0 10px}
+section{background:var(--panel);border:2px solid var(--gold-d);border-radius:18px;padding:22px 18px;margin:26px 0;text-align:center}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;padding:.7em 1.2em;background:var(--gold);color:#3a1b47;box-shadow:0 4px 0 var(--gold-d);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-d)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input{font:inherit;padding:.6em .9em;border-radius:12px;border:2px solid var(--gold-d);background:#fff8ea;color:#3a1b47;width:100%;max-width:320px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.out{min-height:1.6em;margin-top:14px;font-weight:600;color:var(--ink)}
+
+/* Altar */
+.altar{position:relative;margin:10px auto 0;max-width:420px;aspect-ratio:1/0.9;display:grid;place-items:center}
+.rays{position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(245,194,62,.35) 0 8deg,transparent 8deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);
+  animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dog{position:relative;width:92%;cursor:pointer;z-index:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}
+.dog:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:12px}
+.tail{transform-origin:62px 92px;animation:wag .5s ease-in-out infinite alternate}
+.dog.happy .tail{animation-duration:.12s}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+.lid{transform-origin:318px 74px;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.paw{transform-origin:288px 154px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.dog.drama .paw{transform:rotate(-78deg)}
+.dog.drama .tail{animation:none}
+.pedestal{position:relative;z-index:1;width:70%;height:22px;margin:-18px auto 0;background:var(--gold);border-radius:6px;box-shadow:0 6px 0 var(--gold-d)}
+.pet-count{margin-top:18px;color:var(--soft)}
+.heart{position:fixed;pointer-events:none;font-size:1.6rem;z-index:50;animation:float 1.1s ease-out forwards}
+@keyframes float{to{transform:translateY(-110px) scale(1.4);opacity:0}}
+
+/* Candles */
+.candles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.candle{background:none;box-shadow:none;padding:0;width:40px;height:96px;position:relative;border-radius:0}
+.candle:active{transform:none}
+.candle .wax{position:absolute;bottom:0;left:9px;width:22px;height:62px;background:#fff1d6;border-radius:4px 4px 2px 2px}
+.candle .wick{position:absolute;bottom:62px;left:19px;width:2px;height:8px;background:#333}
+.candle .fire{position:absolute;bottom:68px;left:11px;width:18px;height:26px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff6c2,var(--flame) 55%,#ff5a1f);opacity:0;transform:scale(.3);transition:.25s}
+.candle.lit .fire{opacity:1;transform:scale(1);animation:flick .18s infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.06) rotate(2deg)}}
+
+/* Mood meter */
+.meter{height:18px;background:#2a1234;border-radius:99px;overflow:hidden;margin:12px auto 0;max-width:360px;border:2px solid var(--gold-d)}
+.meter i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffcf5a,#ff7ab0);transition:width .4s}
+
+/* Commandments */
+ol.gebote{text-align:left;margin:0 auto;max-width:34em;padding-left:1.6em}
+ol.gebote li{margin:.35em 0}
+
+/* Game */
+.field{position:relative;height:340px;border-radius:14px;background:linear-gradient(#5c2f78,#3a1b47);overflow:hidden;margin-top:12px;touch-action:manipulation}
+.treat{position:absolute;top:-50px;font-size:2rem;background:none;box-shadow:none;padding:4px;border-radius:50%;animation:fall linear forwards}
+.treat:active{transform:none}
+@keyframes fall{to{top:360px}}
+.gamebar{display:flex;justify-content:space-between;margin-top:10px;font-weight:800}
+.hint{color:var(--soft);font-size:.95rem}
+
+
+/* Summoning */
+.ritual{position:relative;aspect-ratio:1;max-width:360px;margin:14px auto 0;border-radius:16px;overflow:hidden;touch-action:none;
+  background:radial-gradient(circle,#3b1a4a 0,#1c0a24 75%);border:2px solid var(--gold-d)}
+.ring{position:absolute;left:18%;top:18%;width:64%;height:64%;border:3px dashed rgba(245,194,62,.45);border-radius:50%;transition:box-shadow .6s,border-color .6s}
+.ritual.active .ring{border-style:solid;border-color:var(--gold);box-shadow:0 0 30px var(--gold),inset 0 0 30px var(--gold);animation:spin 5s linear infinite}
+.ritual.active{animation:quake .5s linear 2}
+@keyframes quake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
+.slot{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(245,194,62,.75),transparent 70%);animation:pulse 1.6s ease-in-out infinite}
+.slot.filled{animation:none;opacity:.2}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.6}}
+.sock{position:absolute;transform:translate(-50%,-50%);font-size:2.1rem;line-height:1;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;z-index:3;padding:6px}
+.sock.dragging{cursor:grabbing;z-index:5;transform:translate(-50%,-50%) scale(1.25) rotate(-10deg)}
+.sock.placed{filter:drop-shadow(0 0 8px var(--gold))}
+.sock:focus-visible{outline:3px solid #fff;border-radius:8px}
+.summoned{position:absolute;left:50%;top:50%;width:56%;transform:translate(-50%,-20%) scale(.1);opacity:0;transition:transform 1.2s cubic-bezier(.2,1.4,.4,1),opacity .8s;z-index:4;pointer-events:none}
+.ritual.done .summoned{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.flashbox{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
+.ritual.active .flashbox{animation:flashw 1.3s ease-out}
+@keyframes flashw{60%{opacity:0}70%{opacity:.9}100%{opacity:0}}
+
+ /* Memory */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:12px auto 0}
+.card{position:relative;aspect-ratio:3/4;perspective:600px;background:none;box-shadow:none;padding:0;border-radius:10px}
+.card:active{transform:none}
+.card .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.card.open .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.card .f{background:repeating-linear-gradient(45deg,var(--gold) 0 8px,var(--gold-d) 8px 16px);border:2px solid #fff4dc}
+.card .b{background:#fff8ea;transform:rotateY(180deg);border:2px solid var(--gold)}
+.card .b svg{width:78%}
+.card.found .b{background:#e9ffd9;border-color:#6bbf4a}
+.memostat{display:flex;justify-content:space-between;max-width:360px;margin:10px auto 0;font-weight:800}
+/* Confession */
+textarea.conf{font:inherit;width:100%;max-width:420px;min-height:5em;border-radius:12px;border:2px solid var(--gold-d);background:#fff8ea;color:#3a1b47;padding:.7em .9em}
+textarea.conf:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.verdict{background:#2a1234;border:2px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;text-align:left;display:none}
+.verdict.on{display:block}
+.verdict b{color:var(--gold)}
+footer{text-align:center;color:var(--soft);font-size:.9rem;margin-top:30px}
+
+@media (prefers-reduced-motion: reduce){
+  .slot,.ritual.active,.ritual.active .ring,.ritual.active .flashbox{animation:none}
+  .rays,.tail,.lid,.candle.lit .fire{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Der Barney-Tempel</h1>
+  <p class="tag">Heilige Stätte des ehrwürdigen Dackels Barney. Bitte leise eintreten. Oder laut, ihm ist das egal.</p>
+
+  <div class="altar">
+    <div class="rays" aria-hidden="true"></div>
+    <svg class="dog" id="dog" viewBox="0 0 420 200" role="button" tabindex="0" aria-label="Barney streicheln">
+      <g class="tail"><path d="M66 94 C40 80 26 60 20 40" stroke="var(--fur)" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+      <rect x="92" y="150" width="20" height="38" rx="9" fill="var(--fur-d)"/>
+      <rect x="118" y="150" width="20" height="38" rx="9" fill="var(--fur)"/>
+      <rect x="252" y="150" width="20" height="38" rx="9" fill="var(--fur-d)"/>
+      <g class="paw"><rect x="278" y="150" width="20" height="38" rx="9" fill="var(--fur)"/></g>
+      <rect x="56" y="92" width="266" height="72" rx="36" fill="var(--fur)"/>
+      <ellipse cx="190" cy="152" rx="100" ry="10" fill="var(--fur-d)" opacity=".35"/>
+      <path d="M270 110 C280 70 300 50 330 50 C360 50 372 70 392 80 C410 88 410 108 392 112 C370 116 350 118 330 124 C305 132 285 130 270 110Z" fill="var(--fur)"/>
+      <circle cx="400" cy="96" r="9" fill="var(--nose)"/>
+      <circle cx="318" cy="74" r="6" fill="var(--nose)"/>
+      <circle cx="320" cy="72" r="2" fill="#fff"/>
+      <rect class="lid" x="310" y="66" width="16" height="16" fill="var(--fur)"/>
+      <path d="M296 62 C272 64 262 100 272 132 C282 142 300 128 304 108 C308 88 310 66 296 62Z" fill="var(--fur-d)"/>
+      <path d="M198 92 C200 86 216 86 218 92" stroke="var(--gold)" stroke-width="0" fill="none"/>
+      <rect x="258" y="98" width="24" height="12" rx="4" fill="#c0392b" transform="rotate(-20 270 104)"/>
+      <circle cx="268" cy="118" r="7" fill="var(--gold)"/>
+    </svg>
+    <div class="pedestal" aria-hidden="true"></div>
+  </div>
+  <p class="pet-count" id="petcount">Tipp Barney an, um ihn zu streicheln.</p>
+
+  <section>
+    <h2>Die Beschwörung</h2>
+    <p>Barney erscheint nur, wenn man ihm Socken im Kreis darbringt. Zieh alle sieben Socken auf die leuchtenden Punkte.</p>
+    <div class="ritual" id="ritual">
+      <div class="ring"></div>
+      <div class="summoned" id="summoned"></div>
+      <div class="flashbox"></div>
+    </div>
+    <p class="out" id="ritualText" aria-live="polite">0 von 7 Socken liegen im Kreis.</p>
+    <div class="row"><button type="button" id="ritualReset">Socken neu verstreuen</button></div>
+  </section>
+
+  <section>
+    <h2>Opfergaben</h2>
+    <p>Barneys Laune ist die höchste Instanz dieses Tempels. Halte sie oben.</p>
+    <div class="meter" aria-hidden="true"><i id="mood"></i></div>
+    <p class="out" id="moodtext">Laune: solide. Könnte besser sein. Könnte Wurst sein.</p>
+    <div class="row">
+      <button type="button" data-gift="socke">Socke opfern</button>
+      <button type="button" data-gift="leckerli">Leckerli opfern</button>
+      <button type="button" data-gift="bauch">Bauch kraulen</button>
+      <button type="button" data-gift="ball">Ball werfen</button>
+      <button type="button" data-gift="bad">Baden</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Die sieben Kerzen</h2>
+    <p>Zünde alle sieben an, um Barneys Segen zu erhalten.</p>
+    <div class="candles" id="candles"></div>
+    <p class="out" id="candletext"></p>
+  </section>
+
+  <section>
+    <h2>Socken-Memory</h2>
+    <p>Finde alle sieben Sockenpaare. Vorsicht, eine Karte gehört Barney.</p>
+    <div class="memo" id="memo"></div>
+    <div class="memostat"><span id="moves">Züge: 0</span><span id="pairs">Paare: 0 von 7</span></div>
+    <p class="out" id="memotext" aria-live="polite"></p>
+    <div class="row"><button type="button" id="memoNew">Neu mischen</button></div>
+  </section>
+
+  <section>
+    <h2>Der Beichtstuhl</h2>
+    <p>Erleichtere dein Gewissen, Jassi. Barney hört zu. Barney urteilt. Barney vergibt meistens.</p>
+    <textarea class="conf" id="sin" placeholder="Ich habe heute…" aria-label="Deine Beichte"></textarea>
+    <div class="row"><button type="button" id="confess">Beichten</button></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Das Orakel</h2>
+    <p>Stelle Barney eine Ja-Nein-Frage. Er hat noch nie gelogen. Er kann nicht sprechen.</p>
+    <div class="row">
+      <input id="q" type="text" placeholder="Soll ich heute Pizza essen?" aria-label="Deine Frage">
+      <button type="button" id="ask">Barney fragen</button>
+    </div>
+    <p class="out" id="answer" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Horoskop des Tages</h2>
+    <p class="out" id="horo"></p>
+  </section>
+
+  <section>
+    <h2>Der Barney-Umrechner</h2>
+    <p>Die einzig sinnvolle Maßeinheit. Ein Barney entspricht <span id="blen"></span> cm.</p>
+    <div class="row">
+      <input id="cm" type="number" inputmode="decimal" placeholder="Länge in cm" aria-label="Länge in Zentimetern">
+      <input id="km" type="number" inputmode="decimal" placeholder="oder Entfernung in km" aria-label="Entfernung in Kilometern">
+    </div>
+    <div class="row"><button type="button" id="sdd">Stuttgart ↔ Dresden</button></div>
+    <p class="out" id="conv" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Leckerli-Regen</h2>
+    <p class="hint">Fang in 20 Sekunden so viele Leckerlis wie möglich, indem du sie antippst. Die Brokkolis lässt du bitte fallen.</p>
+    <div class="field" id="field" aria-label="Spielfeld"></div>
+    <div class="gamebar"><span id="score">Punkte: 0</span><span id="timer">20 s</span></div>
+    <div class="row"><button type="button" id="start">Spiel starten</button></div>
+    <p class="out" id="best"></p>
+  </section>
+
+  <section>
+    <h2>Die zehn Gebote</h2>
+    <ol class="gebote">
+      <li>Du sollst keinen anderen Hund haben neben Barney. Katzen sind verhandelbar.</li>
+      <li>Du sollst Barneys Namen nicht umsonst rufen, es sei denn, es gibt Essen.</li>
+      <li>Gedenke des Sofas, dass du es mit Barney teilst.</li>
+      <li>Du sollst Barney nicht als „Würstchen“ bezeichnen. Er weiß, dass es stimmt. Das reicht.</li>
+      <li>Du sollst den Bauch kraulen, wenn er dir dargeboten wird.</li>
+      <li>Du sollst die Dramapfote respektieren. Ist sie erhoben, ist die Diskussion beendet.</li>
+      <li>Du sollst nicht baden. Also Barney nicht. Du schon.</li>
+      <li>Du sollst Treppen respektieren, denn sie sind Barneys Erzfeinde.</li>
+      <li>Du sollst deine Füße nicht unbewacht lassen. Barney beißt nur aus Liebe. Meistens.</li>
+      <li>Du sollst Barney regelmäßig vermissen. Er vermisst dich auch. Glaubt man zumindest.</li>
+    </ol>
+  </section>
+
+  <footer>Erbaut zu Ehren von Barney. Kein Dackel wurde beim Bau dieser Seite gebadet.</footer>
+</div>
+
+<script>
+const BARNEY_CM = 55; // Barneys Länge von Nase bis Schwanzspitze, gerne anpassen
+const STORE = "barney-tempel-v1";
+function load(){ try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e){ return {}; } }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
+const S = Object.assign({pets:0, mood:40, best:0, socks:0}, load());
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Sound */
+let ac;
+function wuff(){
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const now = ac.currentTime;
+    [0, 0.2].forEach(off => {
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth"; f.type = "lowpass"; f.frequency.value = 1400;
+      o.frequency.setValueAtTime(520, now+off); o.frequency.exponentialRampToValueAtTime(190, now+off+0.14);
+      g.gain.setValueAtTime(0.0001, now+off); g.gain.exponentialRampToValueAtTime(0.25, now+off+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now+off+0.16);
+      o.connect(f); f.connect(g); g.connect(ac.destination); o.start(now+off); o.stop(now+off+0.18);
+    });
+  }catch(e){}
+}
+function heart(x, y, ch){
+  if (reduce) return;
+  const h = document.createElement("span"); h.className = "heart"; h.textContent = ch || "❤️";
+  h.style.left = (x - 12) + "px"; h.style.top = (y - 20) + "px";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 1200);
+}
+
+/* Petting */
+const dog = document.getElementById("dog"), petcount = document.getElementById("petcount");
+const petLines = ["Barney genießt es.", "Barney schließt kurz die Augen.", "Barney verlangt mehr.", "Barney rollt sich fast auf den Rücken.", "Barney: wuff.", "Barney ist jetzt 3 % flauschiger."];
+function renderPets(){
+  petcount.textContent = S.pets ? `Barney wurde insgesamt ${S.pets} Mal gestreichelt. ${petLines[S.pets % petLines.length]}` : "Tipp Barney an, um ihn zu streicheln.";
+}
+function pet(e){
+  S.pets++; S.mood = Math.min(100, S.mood + 2); save(); renderPets(); renderMood();
+  dog.classList.add("happy"); clearTimeout(pet.t); pet.t = setTimeout(() => dog.classList.remove("happy"), 1200);
+  if (S.pets % 5 === 0) wuff();
+  const r = dog.getBoundingClientRect();
+  const bite = S.pets % 9 === 0;
+  if (bite){ petcount.textContent = `Barney wurde insgesamt ${S.pets} Mal gestreichelt. Er hat dir dabei in den Fuß gebissen. Liebevoll.`; wuff(); }
+  heart(e && e.clientX ? e.clientX : r.left + r.width/2, e && e.clientY ? e.clientY : r.top + r.height/3, bite ? "🦶" : "❤️");
+}
+function dramaPaw(ms){
+  dog.classList.remove("happy"); dog.classList.add("drama");
+  clearTimeout(dramaPaw.t); dramaPaw.t = setTimeout(() => dog.classList.remove("drama"), ms || 2600);
+}
+dog.addEventListener("click", pet);
+dog.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pet(); } });
+renderPets();
+
+
+/* Summoning ritual */
+(function(){
+  const ritual = document.getElementById("ritual"), txt = document.getElementById("ritualText");
+  const summoned = document.getElementById("summoned");
+  const mini = dog.cloneNode(true); mini.removeAttribute("id"); mini.removeAttribute("tabindex"); mini.removeAttribute("role");
+  mini.setAttribute("aria-hidden", "true"); mini.classList.add("happy"); mini.style.width = "100%"; mini.style.cursor = "default";
+  summoned.appendChild(mini);
+  const N = 7, slots = [], socks = [];
+  for (let i = 0; i < N; i++){
+    const a = -Math.PI / 2 + i * 2 * Math.PI / N;
+    const el = document.createElement("div"); el.className = "slot";
+    const x = 50 + 32 * Math.cos(a), y = 50 + 32 * Math.sin(a);
+    el.style.left = x + "%"; el.style.top = y + "%";
+    ritual.appendChild(el); slots.push({x, y, el, sock: null});
+  }
+  let done = false;
+  function place(sock, x, y){ sock.x = x; sock.y = y; sock.el.style.left = x + "%"; sock.el.style.top = y + "%"; }
+  function count(){ return slots.filter(s => s.sock).length; }
+  function update(){
+    const n = count();
+    if (n === N && !done){ summon(); return; }
+    if (!done) txt.textContent = n === 0 ? "0 von 7 Socken liegen im Kreis." : n < 4 ? `${n} von 7 Socken liegen im Kreis. Irgendwo bellt es leise.` : `${n} von 7 Socken liegen im Kreis. Die Luft riecht nach Leberwurst.`;
+  }
+  function summon(){
+    done = true; ritual.classList.add("active");
+    txt.textContent = "Der Kreis ist geschlossen. Etwas Langes nähert sich…";
+    setTimeout(() => { ritual.classList.add("done"); wuff(); setTimeout(wuff, 450); setTimeout(wuff, 900);
+      txt.textContent = "Barney wurde beschworen. Er möchte seine Socken zurück."; }, reduce ? 0 : 1100);
+  }
+  function scatter(){
+    done = false; ritual.classList.remove("active", "done");
+    slots.forEach(s => { s.sock = null; s.el.classList.remove("filled"); });
+    socks.forEach(sk => {
+      sk.slot = null; sk.el.classList.remove("placed");
+      const a = Math.random() * Math.PI * 2, r = 42 + Math.random() * 4;
+      place(sk, Math.max(8, Math.min(92, 50 + r * Math.cos(a))), Math.max(8, Math.min(92, 50 + r * Math.sin(a))));
+    });
+    update();
+  }
+  function snap(sk){
+    let best = null, bd = 14;
+    slots.forEach(s => { if (s.sock) return; const d = Math.hypot(s.x - sk.x, s.y - sk.y); if (d < bd){ bd = d; best = s; } });
+    if (best){ best.sock = sk; sk.slot = best; best.el.classList.add("filled"); sk.el.classList.add("placed"); place(sk, best.x, best.y); }
+  }
+  function release(sk){ if (sk.slot){ sk.slot.sock = null; sk.slot.el.classList.remove("filled"); sk.slot = null; sk.el.classList.remove("placed"); } }
+  for (let i = 0; i < N; i++){
+    const el = document.createElement("div"); el.className = "sock"; el.textContent = "🧦";
+    el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Socke " + (i + 1) + " in den Kreis legen");
+    const sk = {el, x: 50, y: 50, slot: null}; socks.push(sk); ritual.appendChild(el);
+    let drag = false;
+    el.addEventListener("pointerdown", e => {
+      if (done) return; e.preventDefault(); drag = true; el.setPointerCapture(e.pointerId); el.classList.add("dragging"); release(sk);
+    });
+    el.addEventListener("pointermove", e => {
+      if (!drag) return; const r = ritual.getBoundingClientRect();
+      place(sk, Math.max(4, Math.min(96, (e.clientX - r.left) / r.width * 100)), Math.max(4, Math.min(96, (e.clientY - r.top) / r.height * 100)));
+    });
+    const end = () => { if (!drag) return; drag = false; el.classList.remove("dragging"); snap(sk); update(); };
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+    el.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && !done && !sk.slot){
+        e.preventDefault(); const free = slots.find(s => !s.sock);
+        if (free){ free.sock = sk; sk.slot = free; free.el.classList.add("filled"); el.classList.add("placed"); place(sk, free.x, free.y); update(); }
+      }
+    });
+  }
+  document.getElementById("ritualReset").addEventListener("click", scatter);
+  scatter();
+})();
+
+
+/* Sock memory */
+(function(){
+  const memo = document.getElementById("memo"), movesEl = document.getElementById("moves"), pairsEl = document.getElementById("pairs"), mt = document.getElementById("memotext");
+  const SOCKS = [
+    ["#e84a3c","#fff","stripes"], ["#3f6fd8","#fff","dots"], ["#ffc93c","#8a5a00","stripes"], ["#5bbf6a","#1f5e2a","dots"],
+    ["#9b59d0","#ffd8ff","stripes"], ["#ff8fc7","#fff","hearts"], ["#6e7a8a","#ffcf5a","dots"]
+  ];
+  function sockSvg(c, c2, pat){
+    let deco = "";
+    if (pat === "stripes") deco = `<rect x="22" y="17" width="18" height="4" fill="${c2}"/><rect x="22" y="25" width="18" height="4" fill="${c2}"/>`;
+    if (pat === "dots") deco = `<circle cx="27" cy="22" r="2.4" fill="${c2}"/><circle cx="35" cy="28" r="2.4" fill="${c2}"/><circle cx="40" cy="47" r="2.4" fill="${c2}"/>`;
+    if (pat === "hearts") deco = `<path d="M31 24c-3-4-8-1-5 3l5 4 5-4c3-4-2-7-5-3z" fill="${c2}"/>`;
+    return `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6H40V34L52 44C57 48 55 56 48 56H30C23 56 19 50 22 44Z" fill="${c}" stroke="#3a1b47" stroke-width="1.5"/><rect x="22" y="6" width="18" height="7" fill="${c2}" stroke="#3a1b47" stroke-width="1.5"/>${deco}</svg>`;
+  }
+  const lone = sockSvg("#f2f2f2", "#999", "stripes");
+  let deck, open, lock, moves, pairs;
+  let best = 0; try { best = +localStorage.getItem("barney-memo-best") || 0; } catch(e){}
+  function deal(){
+    const cards = [];
+    SOCKS.forEach((s, i) => { cards.push({k: i, svg: sockSvg(...s)}, {k: i, svg: sockSvg(...s)}); });
+    cards.push({k: "lone", svg: lone}, {k: "barney", svg: '<span style="font-size:2rem">🐕</span>'});
+    for (let i = cards.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    deck = cards; open = []; lock = false; moves = 0; pairs = 0; memo.innerHTML = "";
+    mt.textContent = best ? `Rekord: ${best} Züge.` : "";
+    cards.forEach(c => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "card"; b.setAttribute("aria-label", "Verdeckte Karte");
+      b.innerHTML = `<span class="in"><span class="f"></span><span class="b">${c.svg}</span></span>`;
+      c.el = b; b.addEventListener("click", () => flip(c)); memo.appendChild(b);
+    });
+    stat();
+  }
+  function stat(){ movesEl.textContent = "Züge: " + moves; pairsEl.textContent = `Paare: ${pairs} von 7`; }
+  function flip(c){
+    if (lock || c.found || open.includes(c)) return;
+    c.el.classList.add("open"); c.el.setAttribute("aria-label", c.k === "barney" ? "Barney" : c.k === "lone" ? "Einzelne Socke" : "Socke");
+    if (c.k === "barney"){ mt.textContent = "Barney! Er hat dir in den Fuß gebissen und eine Socke geklaut. Die Karte bleibt offen."; c.found = true; wuff(); return; }
+    if (c.k === "lone"){ mt.textContent = "Eine einzelne Socke. Ihr Partner ist verschwunden. Barney weiß mehr."; c.found = true; return; }
+    open.push(c);
+    if (open.length === 2){
+      moves++; stat(); lock = true;
+      const [a, b] = open;
+      if (a.k === b.k){
+        setTimeout(() => {
+          a.found = b.found = true; a.el.classList.add("found"); b.el.classList.add("found"); open = []; lock = false; pairs++; stat();
+          if (pairs === 7){
+            let m = `Alle Paare gefunden in ${moves} Zügen.`;
+            if (!best || moves < best){ best = moves; try { localStorage.setItem("barney-memo-best", String(best)); } catch(e){} m += " Neuer Rekord!"; }
+            mt.textContent = m + " Barney ist enttäuscht, dass keine Socke übrig bleibt, die er klauen kann."; wuff();
+          }
+        }, 350);
+      } else {
+        setTimeout(() => { a.el.classList.remove("open"); b.el.classList.remove("open"); a.el.setAttribute("aria-label", "Verdeckte Karte"); b.el.setAttribute("aria-label", "Verdeckte Karte"); open = []; lock = false; }, 850);
+      }
+    }
+  }
+  document.getElementById("memoNew").addEventListener("click", deal);
+  deal();
+})();
+
+/* Confession */
+(function(){
+  const sin = document.getElementById("sin"), out = document.getElementById("verdict");
+  const absol = ["Barney vergibt dir.","Barney vergibt dir. Unter Vorbehalt.","Barney hat kurz nachgedacht und dann vergessen, worum es ging. Vergeben.","Barney vergibt dir, aber er wird es nicht vergessen."];
+  const penance = ["3 Leckerli an Barney","10 Minuten Bauchkraulen","Kornbume heute Abend anrufen","eine Socke opfern","eine Sommerrolle teilen (die größere Hälfte an Barney)","2 Minuten auf dem Sofa zur Seite rutschen","ein Selfie an Kornbume schicken, ohne Kontext"];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  document.getElementById("confess").addEventListener("click", () => {
+    const t = sin.value.trim().toLowerCase();
+    if (!t){ out.innerHTML = "<b>Barney:</b> Du musst schon etwas beichten. Schweigen ist auch eine Sünde. Eine kleine."; out.classList.add("on"); return; }
+    out.innerHTML = "<b>Barney</b> denkt nach…"; out.classList.add("on");
+    setTimeout(() => {
+      let v, drama = false;
+      if (/socke/.test(t)){ v = "Socken-Sünden vergibt Barney nie. Nur gegen Tausch."; }
+      else if (/bad|dusch|wasch/.test(t)){ v = "Wasser?! Barney hebt die Dramapfote. Keine Vergebung heute."; drama = true; }
+      else if (/fu(ß|ss)|füße|fuesse/.test(t)){ v = "Barney beißt dir zur Strafe in den Fuß. Damit ist alles erledigt."; }
+      else if (/sommerrolle/.test(t)){ v = "Eine Sünde mit Sommerrollen? Barney vergibt sofort, wenn du ihm eine abgibst."; }
+      else if (/klammer|kuschel|umarm|kuss|küss|drück/.test(t)){ v = "Klammern ist keine Sünde, Klammeraffe. Klammern ist Liebe mit Griff."; }
+      else if (/kornbume|freund/.test(t)){ v = "Wenn es um Kornbume geht, war er bestimmt selbst schuld. Freispruch für die Sonnenbume."; }
+      else if (/kuchen|schoko|süß|snack|essen/.test(t)){ v = "Essen ist nie eine Sünde. Nicht teilen schon."; }
+      else { v = pick(absol); if (Math.random() < 0.2){ v = "Barney hebt die Dramapfote. Diese Sünde ist ihm zu viel. Frag morgen nochmal."; drama = true; } }
+      out.innerHTML = `<b>Urteil:</b> ${v}<br><b>Buße:</b> ${drama ? "Barney ist beleidigt. Die Buße wird nachgereicht." : pick(penance) + "."}`;
+      if (drama) dramaPaw(); else wuff();
+    }, 1100);
+  });
+})();
+
+/* Mood */
+const moodBar = document.getElementById("mood"), moodText = document.getElementById("moodtext");
+const gifts = {
+  socke: [30, "Barney hat die Socke entgegengenommen und sofort unter dem Sofa versteckt. Höchste Form der Anerkennung."],
+  leckerli: [18, "Barney hat das Leckerli in 0,4 Sekunden vernichtet. Er möchte jetzt noch eins."],
+  bauch: [12, "Barney liegt auf dem Rücken. Die Pfoten zucken. Das ist Höchstleistung."],
+  ball: [8, "Barney hat den Ball angesehen. Holen wird er ihn nicht. Aber er hat ihn gesehen."],
+  bad: [-25, "Barney fühlt sich verraten. Das wird er dir lange vorhalten."]
+};
+function renderMood(){
+  moodBar.style.width = S.mood + "%";
+  let t;
+  if (S.mood < 15) t = "Laune: Barney ignoriert dich demonstrativ.";
+  else if (S.mood < 40) t = "Laune: mäßig. Er schaut beleidigt in die Ecke.";
+  else if (S.mood < 70) t = "Laune: solide. Könnte besser sein. Könnte Wurst sein.";
+  else if (S.mood < 95) t = "Laune: sehr gut. Schwanz wedelt mit Nachdruck.";
+  else t = "Laune: Erleuchtung erreicht. Barney ist eins mit dem Sofa.";
+  return t;
+}
+document.querySelectorAll("[data-gift]").forEach(b => b.addEventListener("click", e => {
+  const [d, msg] = gifts[b.dataset.gift];
+  S.mood = Math.max(0, Math.min(100, S.mood + d));
+  if (b.dataset.gift === "socke") S.socks++;
+  save();
+  moodText.textContent = msg + " " + renderMood() + (S.socks ? ` Gehortete Socken: ${S.socks}.` : "");
+  heart(e.clientX, e.clientY, b.dataset.gift === "socke" ? "🧦" : d > 0 ? "🦴" : "💧");
+  if (d > 0) wuff(); else { dramaPaw(); moodText.textContent += " Die Dramapfote ist oben."; }
+}));
+moodText.textContent = renderMood();
+
+/* Candles */
+const candles = document.getElementById("candles"), ctext = document.getElementById("candletext");
+const blessings = [
+  "Barney segnet dich. Du wirst heute keine Treppen steigen müssen.",
+  "Barney segnet dich. Dein nächstes Essen wird fallen gelassen werden, und zwar für ihn.",
+  "Barney segnet dich. Deine Füße bleiben warm, solange er drauf liegt.",
+  "Barney segnet dich. Du bist offiziell Tempelmitglied auf Lebenszeit."
+];
+for (let i = 0; i < 7; i++){
+  const c = document.createElement("button"); c.type = "button"; c.className = "candle"; c.setAttribute("aria-label", "Kerze " + (i+1) + " anzünden");
+  c.innerHTML = '<span class="fire"></span><span class="wick"></span><span class="wax"></span>';
+  c.addEventListener("click", () => {
+    c.classList.toggle("lit");
+    const n = candles.querySelectorAll(".lit").length;
+    ctext.textContent = n === 7 ? blessings[Math.floor(Math.random()*blessings.length)] : (n ? `${n} von 7 Kerzen brennen.` : "");
+    if (n === 7) wuff();
+  });
+  candles.appendChild(c);
+}
+
+/* Oracle */
+const answers = [
+  "Barney sagt ja. Er hat aber auch Hunger, also Vorsicht.",
+  "Barney sagt nein. Er hat sich dabei weggedreht.",
+  "Barney hebt die Dramapfote. Das ist ein klares Nein. Bitte nicht nochmal fragen.",
+  "Barney hat gegähnt. Das heißt: Frag später nochmal.",
+  "Barney sagt: Nur, wenn es Leberwurst beinhaltet.",
+  "Eindeutig ja. Barney hat mit dem Schwanz gewedelt.",
+  "Barney ist eingeschlafen. Das Orakel hat Mittagspause.",
+  "Barney hat genickt. Oder er hat sich gekratzt. Wir werten es als Ja.",
+  "Die Antwort liegt in dir. Und unter dem Sofa, wo Barney sie versteckt hat.",
+  "Nein. Aber Barney findet dich trotzdem toll.",
+  "Barney sagt: Ruf lieber dein Herrchen-Äquivalent an und frag ihn."
+];
+const q = document.getElementById("q"), ans = document.getElementById("answer");
+function ask(){
+  if (!q.value.trim()){ ans.textContent = "Barney braucht eine Frage. Er kann keine Gedanken lesen. Nur Leckerlitüten."; return; }
+  ans.textContent = "Barney denkt nach…";
+  setTimeout(() => { const a = answers[Math.floor(Math.random()*answers.length)]; ans.textContent = a; if (/Dramapfote/.test(a)) dramaPaw(); else wuff(); }, 900);
+}
+document.getElementById("ask").addEventListener("click", ask);
+q.addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
+
+/* Horoscope (same for everyone each day) */
+const horos = [
+  "Heute ist ein guter Tag, um länger im Bett zu bleiben. Barney macht es seit Jahren so und hat keine Probleme.",
+  "Die Sterne sagen: Ein unerwarteter Snack kreuzt deinen Weg. Teile ihn nicht.",
+  "Jemand denkt heute an dich. Mit hoher Wahrscheinlichkeit ein Dackel und sein Besitzer.",
+  "Meide heute Staubsauger. Vertrau uns.",
+  "Du wirst heute etwas Wichtiges finden. Vermutlich eine Socke.",
+  "Glückszahl des Tages: 4. So viele Beine hat Barney. Zufall? Nein.",
+  "Heute ist ein guter Tag für ein Nickerchen in der Sonne. Notfalls unter der Lampe.",
+  "Die Planeten stehen günstig für Kuscheln. Die Planeten stehen immer günstig für Kuscheln.",
+  "Vorsicht vor Treppen. Barney hat dich gewarnt.",
+  "Ein Anruf heute Abend bringt Freude. Tipp: Du weißt schon, wen.",
+  "Heute bist du besonders flauschig. Innerlich.",
+  "Wer heute wedelt, gewinnt. Such dir etwas, worauf du dich freust."
+];
+(function(){
+  const d = new Date(), seed = d.getFullYear()*372 + d.getMonth()*31 + d.getDate();
+  document.getElementById("horo").textContent = d.toLocaleDateString("de-DE", {day:"numeric", month:"long"}) + ": " + horos[seed % horos.length];
+})();
+
+/* Converter */
+document.getElementById("blen").textContent = BARNEY_CM;
+const cm = document.getElementById("cm"), km = document.getElementById("km"), conv = document.getElementById("conv");
+function fmt(n){ return n.toLocaleString("de-DE", {maximumFractionDigits: n < 10 ? 1 : 0}); }
+function convert(src){
+  if (src === "cm") km.value = ""; else cm.value = "";
+  const c = parseFloat(cm.value), k = parseFloat(km.value);
+  if (c > 0) conv.textContent = `${fmt(c)} cm sind ${fmt(c / BARNEY_CM)} Barneys.` + (c/BARNEY_CM >= 2 ? " Aneinandergelegt, versteht sich." : "");
+  else if (k > 0){
+    const b = k * 100000 / BARNEY_CM;
+    conv.textContent = `${fmt(k)} km sind ${fmt(b)} Barneys. Barney würde für die Strecke gehend ungefähr ${fmt(k / 3)} Stunden brauchen und danach ${fmt(k * 2)} Leckerlis verlangen.`;
+  } else conv.textContent = "";
+}
+document.getElementById("sdd").addEventListener("click", () => {
+  cm.value = ""; km.value = "";
+  const b = 413 * 100000 / BARNEY_CM;
+  conv.textContent = `Stuttgart bis Dresden sind rund 413 km Luftlinie. Das sind ${fmt(b)} Barneys. Barney würde für die Strecke ungefähr ${fmt(413 / 3)} Stunden laufen, unterwegs 40 Socken klauen und bei der Ankunft sofort die Sonnenbume in den Fuß beißen.`;
+});
+cm.addEventListener("input", () => convert("cm")); km.addEventListener("input", () => convert("km"));
+
+/* Game */
+const field = document.getElementById("field"), scoreEl = document.getElementById("score"), timerEl = document.getElementById("timer"), bestEl = document.getElementById("best"), startBtn = document.getElementById("start");
+let score = 0, running = false, spawnT, tickT;
+function renderBest(){ bestEl.textContent = S.best ? `Rekord: ${S.best} Punkte.` : ""; }
+renderBest();
+function spawn(){
+  const good = Math.random() > 0.2;
+  const t = document.createElement("button"); t.type = "button"; t.className = "treat";
+  t.textContent = good ? (Math.random() > .5 ? "🦴" : "🌭") : "🥦";
+  t.setAttribute("aria-label", good ? "Leckerli" : "Brokkoli");
+  t.style.left = Math.random() * (field.clientWidth - 50) + "px";
+  t.style.animationDuration = (2.2 + Math.random() * 1.6) + "s";
+  t.addEventListener("pointerdown", e => {
+    e.preventDefault(); if (!running) return;
+    score += good ? 1 : -3; scoreEl.textContent = "Punkte: " + score;
+    heart(e.clientX, e.clientY, good ? "✨" : "🤢"); t.remove();
+  });
+  t.addEventListener("animationend", () => t.remove());
+  field.appendChild(t);
+}
+function endGame(){
+  running = false; clearInterval(spawnT); clearInterval(tickT);
+  field.querySelectorAll(".treat").forEach(t => t.remove());
+  let msg = `Vorbei. ${score} Punkte.`;
+  if (score > S.best){ S.best = score; save(); msg += " Neuer Rekord! Barney ist beeindruckt."; wuff(); }
+  else if (score < 0) msg += " Du hast Barney mehr Brokkoli als Leckerlis gegeben. Er ist enttäuscht.";
+  bestEl.textContent = msg + (S.best ? ` Rekord: ${S.best}.` : "");
+  startBtn.disabled = false; startBtn.textContent = "Nochmal";
+}
+startBtn.addEventListener("click", () => {
+  if (running) return;
+  running = true; score = 0; let left = 20;
+  scoreEl.textContent = "Punkte: 0"; timerEl.textContent = "20 s"; startBtn.disabled = true;
+  spawnT = setInterval(spawn, 480);
+  tickT = setInterval(() => { left--; timerEl.textContent = left + " s"; if (left <= 0) endGame(); }, 1000);
+});
+</script>
+</body>
+</html>
