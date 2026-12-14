@@ -141,6 +141,27 @@ footer{text-align:center;color:var(--soft);font-size:.9rem;margin-top:30px}
 </style>
 </head>
 <body>
+<div id="pw-gate" style="position:fixed;inset:0;background:#1c2350;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui,sans-serif;z-index:99999;padding:20px;text-align:center">
+  <p style="font-size:1.3rem;margin:0">🔒 Passwort eingeben</p>
+  <input id="pw-input" type="password" style="font-size:1.1rem;padding:.6em 1em;border-radius:10px;border:none;width:min(80vw,280px)" autofocus>
+  <button id="pw-btn" style="font-size:1rem;padding:.6em 1.4em;border-radius:999px;border:none;background:#e8453c;color:#fff;cursor:pointer">Öffnen</button>
+  <p id="pw-err" style="color:#ffb3b3;min-height:1.2em;margin:0"></p>
+</div>
+<script>
+(function(){
+  var PASSWORD = "ChoBarney2026"; // <-- hier dein Passwort eintragen
+  var KEY = "gate-" + location.pathname;
+  function unlock(){ document.getElementById("pw-gate").remove(); try{ sessionStorage.setItem(KEY,"1"); }catch(e){} }
+  try { if (sessionStorage.getItem(KEY) === "1") { unlock(); return; } } catch(e){}
+  document.getElementById("pw-btn").addEventListener("click", check);
+  document.getElementById("pw-input").addEventListener("keydown", function(e){ if(e.key==="Enter") check(); });
+  function check(){
+    var v = document.getElementById("pw-input").value;
+    if (v === PASSWORD) unlock();
+    else document.getElementById("pw-err").textContent = "Falsch. Nochmal.";
+  }
+})();
+</script>
 <div class="wrap">
   <h1>Der Barney-Tempel</h1>
   <p class="tag">Heilige Stätte des ehrwürdigen Dackels Barney. Bitte leise eintreten. Oder laut, ihm ist das egal.</p>
